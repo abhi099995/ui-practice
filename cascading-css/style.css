@@ -1,0 +1,89 @@
+/* Common CSS Selectors CSS1
+.paytm -- class 
+#paytm -- id 
+span -- HTML element 
+.paytm .tm -- element with class tm inside paytm */
+*{
+    font-family: 'Times New Roman', Times, serif
+}
+body {
+    background-color: #F4F7FB;
+    font-family: Arial, sans-serif;
+}
+
+h6{
+    color: #fa030b;
+}
+.paytm-class{
+    background-color: #E6F7FD;
+}
+.paytm-class .pay{
+    color: #002E6E;
+}
+.paytm-class .tm{
+    color: #00B9F1;
+}
+#header{
+    background-color: #79929a;
+}
+/* button {
+    background-color: #e84c09;
+    color: rgb(218, 215, 215);
+    border: 4px solid rgb(11, 234, 44);
+    padding: 10px 20px;
+    font-size: 22px;
+    cursor: pointer;
+} */
+#btn{
+    background-color: #00B9F1;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 22px;
+    cursor: pointer;
+    font-family: 'Arial', sans-serif;
+    font-weight: bold;
+    font-style: italic;
+    font-variant: small-caps;
+    font-stretch: condensed;
+    font-size-adjust: 0.5;
+}
+#box{
+    background-color: #0ea4da;
+    padding: 20px;
+    border: 2px solid #c3d5db;
+}
+.heading{
+    color: red
+}
+button{
+    background-color: green;
+}
+#fontweight1{
+    font-weight:bold
+}
+#fontweight2{
+    font-weight:lighter
+}
+#fontweight3{
+    font-weight:bolder
+}
+#testpx1{
+    font-size: 20px;
+}
+#testpx2{
+    font-size: 15px;
+}
+#testpx3{
+    font-size: 10px;
+}
+#practice1{
+    text-align: center;
+    text-transform: capitalize;
+}
+#outerdiv{
+    font-size: 20px;
+}
+#innerdiv{
+    font-size: 10px;
+}

@@ -1,0 +1,136 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    /* box-sizing: border-box; */
+}
+#heightwidth{
+    height: 100px;
+    width: 100px;
+    background-color: red;
+    /* border-width:4px;
+    border-style: solid;
+    border-color: black; */
+    border: 4px dotted black;
+    text-align: center;
+}
+#borderradius{
+    height: 100px;
+    width: 100px;
+    border-radius: 50%;
+    background-color: rgb(220, 238, 17);
+    text-align: center;
+    border: 5px solid black;
+}
+#padding{
+    height: 100px;
+    width: 100px;
+    background-color: rgb(17, 238, 57);
+    text-align: center;
+    border: 5px solid black;
+    /* padding: 20px; */
+    padding: 20px 40px 60px 80px;
+}
+#margin1{
+    height: 100px;
+    width: 100px;
+    background-color: rgb(39, 17, 238);
+    text-align: center;
+    border: 5px solid black;
+    /* margin-top: 20px; */
+    margin: 20px;
+    /* margin: 20px 40px 60px 80px; */
+} 
+#navbar{
+    font-size: 25px;
+    background-color: #0f1111;
+    height: 60px;
+    /* margin-right: 200px; */
+    border-radius: 10px;
+    text-align: center;
+    padding: 10px;
+}
+#navbar #amazon{
+    color: #f08804;
+    text-decoration: none;
+    padding: 20px;
+    margin-right: 200px;
+}
+#navbar a{
+    color: white;
+    text-decoration: none;
+    padding: 20px;
+    margin-right: 200px;
+}
+#navbar #searchbtn{
+    background-color: #f08804;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+}
+#blockelm{
+    background-color: rgb(17, 238, 57);
+    display: block;
+}
+button{
+    background-color: rgb(17, 238, 57);
+    display: block;
+}
+#inlineelm{
+    background-color: rgb(17, 238, 57);
+    display: block;
+}
+/* div{
+    height: 100px;
+    width: 100px;
+    margin: 25px;
+    padding: 25px;
+    border-radius: 50%;
+    border: 5px solid black;
+    display:inline-block;
+} */
+/* #box2{
+    display: none;
+    visibility: hidden;
+} */
+#box1{
+    height: 200px;
+    width: 200px;
+    background-color: rgba(17, 238, 57, 1);
+    font-size: 10px;
+}
+#box2{  
+    /* height: 50%; */
+    /* width: 50%; */
+    background-color: rgba(232, 85, 16,1);
+    margin-left: 20%;
+    font-size: 2em;
+    /* width: 5rem; */
+    height: 50vh;
+    width: 50vw;
+}
+.ppclass{
+    height: 200px;
+    width: 200px;
+    background-color: rgb(17, 238, 57);
+    display: inline-block;
+    border: 5px solid black;
+}
+#ppbox1{
+    position:static;
+}
+#ppbox2{
+    position:relative;
+    top: 50px;
+    left: 50px;
+}
+#ppbox3{
+    position:sticky;
+    bottom: 0;
+    left: 50px;
+}
+#ppbox4{
+    position:fixed;
+    top: 0px;
+    left: 50px;
+}

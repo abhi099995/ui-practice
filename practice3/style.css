@@ -1,0 +1,11 @@
+div{
+    height: 600px;
+    width: 600px;
+    background-image: url("./robert-lukeman-_RBcxo9AU-U-unsplash.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Components Practice</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎨 UI Components Practice</h1>
+            <p>Learn frontend by building and experimenting with components</p>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="component-nav">
+            <button class="nav-btn active" onclick="showComponent('buttons', this)">Buttons</button>
+            <button class="nav-btn" onclick="showComponent('cards', this)">Cards</button>
+            <button class="nav-btn" onclick="showComponent('forms', this)">Forms</button>
+            <button class="nav-btn" onclick="showComponent('badges', this)">Badges</button>
+            <button class="nav-btn" onclick="showComponent('alerts', this)">Alerts</button>
+            <button class="nav-btn" onclick="showComponent('block-wrapper', this)">Block Wrapper</button>
+        </nav>
+
+        <!-- Component Display Area -->
+        <main class="component-area">
+            <!-- Buttons Component -->
+            <section id="buttons" class="component-section active">
+                <h2>Button Components</h2>
+                <div class="component-grid">
+                    <div class="example">
+                        <h3>Primary Button</h3>
+                        <button class="btn btn-primary">Click Me</button>
+                        <code>&lt;button class="btn btn-primary"&gt;Click Me&lt;/button&gt;</code>
+                    </div>
+                    <div class="example">
+                        <h3>Secondary Button</h3>
+                        <button class="btn btn-secondary">Click Me</button>
+                        <code>&lt;button class="btn btn-secondary"&gt;Click Me&lt;/button&gt;</code>
+                    </div>
+                    <div class="example">
+                        <h3>Danger Button</h3>
+                        <button class="btn btn-danger">Delete</button>
+                        <code>&lt;button class="btn btn-danger"&gt;Delete&lt;/button&gt;</code>
+                    </div>
+                    <div class="example">
+                        <h3>Disabled Button</h3>
+                        <button class="btn btn-primary" disabled>Disabled</button>
+                        <code>&lt;button class="btn btn-primary" disabled&gt;...&lt;/button&gt;</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cards Component -->
+            <section id="cards" class="component-section">
+                <h2>Card Components</h2>
+                <div class="component-grid">
+                    <div class="example">
+                        <h3>Simple Card</h3>
+                        <div class="card">
+                            <div class="card-header">Card Title</div>
+                            <div class="card-body">
+                                <p>This is the card content. Add any HTML here.</p>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-primary">Action</button>
+                            </div>
+                        </div>
+                        <code>See cards.html in components folder</code>
+                    </div>
+                    <div class="example">
+                        <h3>Card with Image</h3>
+                        <div class="card">
+                            <div class="card-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); height: 120px;"></div>
+                            <div class="card-body">
+                                <h4>Product Card</h4>
+                                <p>A card with an image header</p>
+                            </div>
+                            <div class="card-footer">
+                                <button class="btn btn-secondary">Learn More</button>
+                            </div>
+                        </div>
+                        <code>Custom card with gradient background</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forms Component -->
+            <section id="forms" class="component-section">
+                <h2>Form Components</h2>
+                <div class="component-grid">
+                    <div class="example" style="grid-column: 1 / -1;">
+                        <h3>Form Example</h3>
+                        <form class="form">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" class="form-input" placeholder="Enter your name">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-input" placeholder="Enter your email">
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-textarea" rows="4" placeholder="Enter your message"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" class="form-checkbox"> I agree to the terms
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Submit</button>
+                        </form>
+                        <code>Standard form with inputs and validation styles</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Badges Component -->
+            <section id="badges" class="component-section">
+                <h2>Badge Components</h2>
+                <div class="component-grid">
+                    <div class="example">
+                        <h3>Badge Variants</h3>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <span class="badge badge-primary">Primary</span>
+                            <span class="badge badge-secondary">Secondary</span>
+                            <span class="badge badge-success">Success</span>
+                            <span class="badge badge-warning">Warning</span>
+                            <span class="badge badge-danger">Danger</span>
+                            <span class="badge badge-info">Info</span>
+                        </div>
+                        <code>Badges with different color variants</code>
+                    </div>
+                    <div class="example">
+                        <h3>Pill Badges</h3>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <span class="badge badge-pill badge-primary">New</span>
+                            <span class="badge badge-pill badge-success">Active</span>
+                            <span class="badge badge-pill badge-warning">Pending</span>
+                        </div>
+                        <code>&lt;span class="badge badge-pill badge-primary"&gt;New&lt;/span&gt;</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts Component -->
+            <section id="alerts" class="component-section">
+                <h2>Alert Components</h2>
+                <div class="component-grid">
+                    <div class="example" style="grid-column: 1 / -1;">
+                        <h3>Alert Variants</h3>
+                        <div class="alert alert-success">
+                            ✅ <strong>Success!</strong> Your action was completed successfully.
+                        </div>
+                        <div class="alert alert-info">
+                            ℹ️ <strong>Info:</strong> Here's some helpful information.
+                        </div>
+                        <div class="alert alert-warning">
+                            ⚠️ <strong>Warning:</strong> Please be careful with this action.
+                        </div>
+                        <div class="alert alert-danger">
+                            ❌ <strong>Error:</strong> Something went wrong. Please try again.
+                        </div>
+                        <code>Alerts with different severity levels</code>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Block Wrapper Component -->
+            <section id="block-wrapper" class="component-section">
+                <h2>QDS Block Wrapper Practice</h2>
+                <div class="component-grid">
+                    <div class="example" style="grid-column: 1 / -1;">
+                        <h3>What It Is</h3>
+                        <p class="block-wrapper-help">
+                            <strong>qds-web-block-wrapper</strong> is a layout container. It gives consistent spacing and
+                            rhythm to sections, while your own content goes inside.
+                        </p>
+                        <div class="block-wrapper-notes">
+                            <div><strong>layout="standard"</strong>: Uses the default width and alignment rules.</div>
+                            <div><strong>importance="standard"</strong>: Uses normal visual emphasis (not hero/subtle).</div>
+                            <div><strong>padding-top="true"</strong>: Adds top vertical spacing.</div>
+                            <div><strong>padding-bottom="true"</strong>: Adds bottom vertical spacing.</div>
+                        </div>
+                    </div>
+
+                    <div class="example" style="grid-column: 1 / -1;">
+                        <h3>Your Storybook Example (Ready to Paste)</h3>
+                        <p class="block-wrapper-help">
+                            Note: In this local playground, custom tags are visible for learning structure. In a real app,
+                            load QDS web components so <strong>qds-web-block-wrapper</strong> and <strong>qds-title</strong>
+                            render with full design-system styles and behavior.
+                        </p>
+                        <div class="block-wrapper-shell">
+                            <qds-web-block-wrapper layout="standard" importance="standard" padding-top="true" padding-bottom="true">
+                                <div style="border: 1px dashed var(--qds-theme-signature-color-default); border-radius: var(--qds-main-subsection-border-radius);">
+                                    <div style="display: flex; justify-content: center; padding: 12px;">
+                                        <qds-title level="subsection" layer="navigation" subtitle="Select this section to build your layout">
+                                            Instance swap section
+                                        </qds-title>
+                                    </div>
+                                </div>
+                            </qds-web-block-wrapper>
+                        </div>
+                        <code>&lt;qds-web-block-wrapper layout="standard" importance="standard" padding-top="true" padding-bottom="true"&gt;...&lt;/qds-web-block-wrapper&gt;</code>
+                    </div>
+
+                    <div class="example">
+                        <h3>Variation A: No Top Padding</h3>
+                        <div class="block-wrapper-shell">
+                            <qds-web-block-wrapper layout="standard" importance="standard" padding-top="false" padding-bottom="true">
+                                <div style="border: 1px dashed var(--qds-theme-signature-color-default); border-radius: var(--qds-main-subsection-border-radius); padding: 12px;">
+                                    Top padding is disabled in this block wrapper.
+                                </div>
+                            </qds-web-block-wrapper>
+                        </div>
+                        <code>padding-top="false"</code>
+                    </div>
+
+                    <div class="example">
+                        <h3>Variation B: No Bottom Padding</h3>
+                        <div class="block-wrapper-shell">
+                            <qds-web-block-wrapper layout="standard" importance="standard" padding-top="true" padding-bottom="false">
+                                <div style="border: 1px dashed var(--qds-theme-signature-color-default); border-radius: var(--qds-main-subsection-border-radius); padding: 12px;">
+                                    Bottom padding is disabled in this block wrapper.
+                                </div>
+                            </qds-web-block-wrapper>
+                        </div>
+                        <code>padding-bottom="false"</code>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
