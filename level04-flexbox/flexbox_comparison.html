@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Flexbox: align-items vs align-content</title>
+    <style>
+        :root {
+            --bg-color: #1e1e24;
+            --container-bg: #2d2d34;
+            --item-bg-1: #ff5964;
+            --item-bg-2: #35a7ff;
+            --item-bg-3: #38b000;
+            --text-color: #f7f7f9;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+        h1 { margin-bottom: 5px; color: #35a7ff; }
+        .subtitle { text-align: center; margin-bottom: 40px; color: #aaa; }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-top: 40px;
+            border-bottom: 2px solid #444;
+            padding-bottom: 10px;
+            color: #ff5964;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background-color: var(--container-bg);
+            border-radius: 8px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            font-family: monospace;
+            background: #111;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            color: #ffca3a;
+        }
+
+        /* Flex Container Setup */
+        .flex-container {
+            display: flex;
+            height: 220px;
+            background-color: #111;
+            border: 2px dashed #666;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        /* Wrap needed specifically to show align-content differences */
+        .wrap {
+            flex-wrap: wrap;
+        }
+
+        .flex-item {
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            padding: 15px;
+            text-align: center;
+            border-radius: 4px;
+            margin: 4px;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 70px;
+        }
+        
+        .flex-item:nth-child(1) { background-color: var(--item-bg-1); }
+        .flex-item:nth-child(2) { background-color: var(--item-bg-2); }
+        .flex-item:nth-child(3) { background-color: var(--item-bg-3); }
+        .flex-item:nth-child(4) { background-color: #e0aaff; color: #111; }
+        .flex-item:nth-child(5) { background-color: #ffca3a; color: #111; }
+
+        /* Variable heights for items to show align-items behavior clearly */
+        .var-height .item-1 { height: 50px; }
+        .var-height .item-2 { height: 90px; }
+        .var-height .item-3 { height: 40px; }
+
+        /* align-items values */
+        .ai-stretch { align-items: stretch; }
+        .ai-flex-start { align-items: flex-start; }
+        .ai-flex-end { align-items: flex-end; }
+        .ai-center { align-items: center; }
+        .ai-baseline { align-items: baseline; }
+        .ai-baseline .item-1 { font-size: 1rem; padding-top: 25px; }
+        .ai-baseline .item-2 { font-size: 2rem; padding-top: 5px; }
+        .ai-baseline .item-3 { font-size: 1.5rem; padding-top: 15px; }
+
+        /* align-content values */
+        .ac-stretch { align-content: stretch; }
+        .ac-flex-start { align-content: flex-start; }
+        .ac-flex-end { align-content: flex-end; }
+        .ac-center { align-content: center; }
+        .ac-space-between { align-content: space-between; }
+        .ac-space-around { align-content: space-around; }
+        .ac-space-evenly { align-content: space-evenly; }
+        
+        .note {
+            font-size: 0.85rem;
+            color: #ccc;
+            margin-top: 8px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>CSS Flexbox Alignment Visualizer</h1>
+    <div class="subtitle">Interactive visual reference for <b>align-items</b> vs <b>align-content</b></div>
+
+    <!-- SECTION 1 -->
+    <div class="section-title">1. align-items (Single-line focus, variable height items)</div>
+    <div class="grid">
+        
+        <div class="card">
+            <h3>align-items: stretch; (Default)</h3>
+            <div class="flex-container ai-stretch">
+                <div class="flex-item">1</div>
+                <div class="flex-item">2</div>
+                <div class="flex-item">3</div>
+            </div>
+            <div class="note">Items expand to fill the full height of the line.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-items: flex-start;</h3>
+            <div class="flex-container var-height ai-flex-start">
+                <div class="flex-item item-1">1</div>
+                <div class="flex-item item-2">2</div>
+                <div class="flex-item item-3">3</div>
+            </div>
+            <div class="note">Items sit at the top boundary of the cross-axis.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-items: flex-end;</h3>
+            <div class="flex-container var-height ai-flex-end">
+                <div class="flex-item item-1">1</div>
+                <div class="flex-item item-2">2</div>
+                <div class="flex-item item-3">3</div>
+            </div>
+            <div class="note">Items sit at the bottom boundary of the cross-axis.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-items: center;</h3>
+            <div class="flex-container var-height ai-center">
+                <div class="flex-item item-1">1</div>
+                <div class="flex-item item-2">2</div>
+                <div class="flex-item item-3">3</div>
+            </div>
+            <div class="note">Items are perfectly centered inside their line.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-items: baseline;</h3>
+            <div class="flex-container var-height ai-baseline">
+                <div class="flex-item item-1">Item 1</div>
+                <div class="flex-item item-2">Item 2</div>
+                <div class="flex-item item-3">Item 3</div>
+            </div>
+            <div class="note">Aligned according to their internal text baselines.</div>
+        </div>
+
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section-title">2. align-content (Multi-line focus, requires flex-wrap: wrap)</div>
+    <div class="grid">
+
+        <div class="card">
+            <h3>align-content: stretch; (Default)</h3>
+            <div class="flex-container wrap ac-stretch">
+                <div class="flex-item" style="width: 40%;">1</div>
+                <div class="flex-item" style="width: 50%;">2</div>
+                <div class="flex-item" style="width: 30%;">3</div>
+                <div class="flex-item" style="width: 35%;">4</div>
+                <div class="flex-item" style="width: 20%;">5</div>
+            </div>
+            <div class="note">The lines stretch equally to take up all remaining height.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-content: flex-start;</h3>
+            <div class="flex-container wrap ac-flex-start">
+                <div class="flex-item" style="width: 40%;">1</div>
+                <div class="flex-item" style="width: 50%;">2</div>
+                <div class="flex-item" style="width: 30%;">3</div>
+                <div class="flex-item" style="width: 35%;">4</div>
+                <div class="flex-item" style="width: 20%;">5</div>
+            </div>
+            <div class="note">All rows are bunched together at the top of the container.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-content: flex-end;</h3>
+            <div class="flex-container wrap ac-flex-end">
+                <div class="flex-item" style="width: 40%;">1</div>
+                <div class="flex-item" style="width: 50%;">2</div>
+                <div class="flex-item" style="width: 30%;">3</div>
+                <div class="flex-item" style="width: 35%;">4</div>
+                <div class="flex-item" style="width: 20%;">5</div>
+            </div>
+            <div class="note">All rows are bunched together at the bottom of the container.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-content: center;</h3>
+            <div class="flex-container wrap ac-center">
+                <div class="flex-item" style="width: 40%;">1</div>
+                <div class="flex-item" style="width: 50%;">2</div>
+                <div class="flex-item" style="width: 30%;">3</div>
+                <div class="flex-item" style="width: 35%;">4</div>
+                <div class="flex-item" style="width: 20%;">5</div>
+            </div>
+            <div class="note">All rows are grouped together in the exact middle.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-content: space-between;</h3>
+            <div class="flex-container wrap ac-space-between">
+                <div class="flex-item" style="width: 40%;">1</div>
+                <div class="flex-item" style="width: 50%;">2</div>
+                <div class="flex-item" style="width: 30%;">3</div>
+                <div class="flex-item" style="width: 35%;">4</div>
+                <div class="flex-item" style="width: 20%;">5</div>
+            </div>
+            <div class="note">First row at top, last row at bottom, split space between.</div>
+        </div>
+
+        <div class="card">
+            <h3>align-content: space-around;</h3>
+            <div class="flex-container wrap ac-space-around">
+                <div class="flex-item" style="width: 40%;">1</div>
+                <div class="flex-item" style="width: 50%;">2</div>
+                <div class="flex-item" style="width: 30%;">3</div>
+                <div class="flex-item" style="width: 35%;">4</div>
+                <div class="flex-item" style="width: 20%;">5</div>
+            </div>
+            <div class="note">Rows have equal spacing around them (half-size on edges).</div>
+        </div>
+
+        <div class="card">
+            <h3>align-content: space-evenly;</h3>
+            <div class="flex-container wrap ac-space-evenly">
+                <div class="flex-item" style="width: 40%;">1</div>
+                <div class="flex-item" style="width: 50%;">2</div>
+                <div class="flex-item" style="width: 30%;">3</div>
+                <div class="flex-item" style="width: 35%;">4</div>
+                <div class="flex-item" style="width: 20%;">5</div>
+            </div>
+            <div class="note">All gaps (including outer edges) are perfectly identical.</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

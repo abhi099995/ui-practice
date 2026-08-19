@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Flexbox Sizing Properties</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --primary-color: #2c3e50;
+            --accent-blue: #3498db;
+            --accent-green: #2ecc71;
+            --accent-orange: #e67e22;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            margin-top: 40px;
+            border-left: 5px solid var(--accent-blue);
+            padding-left: 10px;
+        }
+
+        .explanation {
+            background-color: var(--card-bg);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+
+        code {
+            background-color: #eef2f5;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+
+        /* FLEXBOX PARENT DEMO CONTAINER */
+        .flex-parent {
+            display: flex; /* Turn on Flexbox layout */
+            background-color: #dfe6e9;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 80px;
+            margin-bottom: 25px;
+            border: 2px dashed #b2bec3;
+        }
+
+        /* BASIC FLEX CHILD LOOK */
+        .flex-child {
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 15px;
+            margin: 5px;
+            border-radius: 6px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        /* Visual distinctions for items */
+        .child-1 { background-color: #3498db; }
+        .child-2 { background-color: #2ecc71; }
+        .child-3 { background-color: #e67e22; }
+
+        /* --- RULESET 1: FLEX-GROW DEMO --- */
+        .grow-zero { flex-grow: 0; } /* Do not grow (Default) */
+        .grow-one { flex-grow: 1; }  /* Absorb equal shares of extra space */
+        .grow-two { flex-grow: 2; }  /* Absorb double the extra space */
+
+        /* --- RULESET 2: FLEX-BASIS DEMO --- */
+        .basis-auto { flex-basis: auto; } /* Size based on content or width property */
+        .basis-200  { flex-basis: 200px; } /* Set ideal starting width to 200px */
+        .basis-400  { flex-basis: 400px; } /* Set ideal starting width to 400px */
+
+        /* --- RULESET 3: FLEX-SHRINK DEMO --- */
+        /* To show shrink, we force parent to be small and children to be wide */
+        .shrink-parent {
+            max-width: 500px; 
+            margin: 0 auto 25px auto;
+        }
+        .wide-child {
+            flex-basis: 250px; /* Each wants 250px, combined they need 750px (exceeds parent's 500px) */
+        }
+        .shrink-zero { flex-shrink: 0; } /* Refuse to shrink below basis! Will overflow container. */
+        .shrink-one  { flex-shrink: 1; } /* Shrink normally (Default) */
+        .shrink-three { flex-shrink: 3; } /* Shrink 3x faster than normal items */
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Mastering Flexbox Item Sizing Properties</h1>
+    <p style="text-align: center; font-style: italic;">
+        While <code>align-items</code> handles vertical placement, the properties below govern how items 
+        <strong>expand, shrink, and occupy horizontal space</strong> along the main axis.
+    </p>
+
+    <!-- SECTION 1: FLEX-GROW -->
+    <h2>1. flex-grow (How items expand to fill extra space)</h2>
+    <div class="explanation">
+        <p><strong>What it does:</strong> Defines an item's ability to grow if there is leftover empty space inside the container.</p>
+        <ul>
+            <li><code>0</code> (Default): The item stays its natural width and refuses to expand.</li>
+            <li><code>1</code>: The item expands to absorb an equal share of the remaining empty space.</li>
+            <li><code>2 (or higher)</code>: The item absorbs twice as much of the leftover space as an item set to <code>1</code>.</li>
+        </ul>
+    </div>
+
+    <!-- Live Grow Demo -->
+    <div class="flex-parent">
+        <!-- Item 1 stays small because grow is 0 -->
+        <div class="flex-child child-1 grow-zero" style="width: 100px;">Item 1<br><code>flex-grow: 0</code></div>
+        <!-- Item 2 grows to take up 1 share of remaining space -->
+        <div class="flex-child child-2 grow-one">Item 2<br><code>flex-grow: 1</code></div>
+        <!-- Item 3 grows to take up 2 shares of remaining space (Notice it ends up wider than Item 2) -->
+        <div class="flex-child child-3 grow-two">Item 3<br><code>flex-grow: 2</code></div>
+    </div>
+
+
+    <!-- SECTION 2: FLEX-BASIS -->
+    <h2>2. flex-basis (The default starting size)</h2>
+    <div class="explanation">
+        <p><strong>What it does:</strong> Defines the initial baseline size of an element <em>before</em> any growing or shrinking space calculations happen. Think of it as a more flexible version of <code>width</code>.</p>
+        <ul>
+            <li><code>auto</code> (Default): Looks at the item's hardcoded <code>width</code> property. If no width is set, it sizes perfectly to fit its internal text content.</li>
+            <li><code>[pixel/em/percentage values]</code>: Overrides the width property and locks the item's ideal starting size to that exact value.</li>
+        </ul>
+    </div>
+
+    <!-- Live Basis Demo -->
+    <div class="flex-parent">
+        <!-- Item 1 calculates size solely based on text width -->
+        <div class="flex-child child-1 basis-auto">Item 1<br><code>flex-basis: auto</code></div>
+        <!-- Item 2 locks its starting canvas width to exactly 200px -->
+        <div class="flex-child child-2 basis-200">Item 2<br><code>flex-basis: 200px</code></div>
+        <!-- Item 3 locks its starting canvas width to exactly 400px -->
+        <div class="flex-child child-3 basis-400">Item 3<br><code>flex-basis: 400px</code></div>
+    </div>
+
+
+    <!-- SECTION 3: FLEX-SHRINK -->
+    <h2>3. flex-shrink (How items downsize when cramped)</h2>
+    <div class="explanation">
+        <p><strong>What it does:</strong> Defines an item's ability to compress itself when the container is <strong>too small</strong> to fit all items at their natural sizes.</p>
+        <p><em>*Note: In the demo below, the container width is locked to 500px, but the three items demand 250px each (Totaling 750px). Watch how they handle the restriction:</em></p>
+        <ul>
+            <li><code>1</code> (Default): The item shrinks gracefully to help fit everything inside the parent boundary.</li>
+            <li><code>0</code>: The item <strong>stubbornly refuses to shrink</strong> below its base size, punching right through and overflowing the container.</li>
+            <li><code>3 (or higher)</code>: The item yields space aggressively and shrinks 3 times faster than normal items to safeguard the other items from shrinking.</li>
+        </ul>
+    </div>
+
+    <!-- Live Shrink Demo -->
+    <div class="flex-parent shrink-parent">
+        <!-- Refuses to shrink. Stays exactly 250px wide -->
+        <div class="flex-child child-1 wide-child shrink-zero">Item 1<br><code>flex-shrink: 0</code></div>
+        <!-- Shrinks a normal amount -->
+        <div class="flex-child child-2 wide-child shrink-one">Item 2<br><code>flex-shrink: 1</code></div>
+        <!-- Shrinks three times faster/more than Item 2 to make up the difference -->
+        <div class="flex-child child-3 wide-child shrink-three">Item 3<br><code>flex-shrink: 3</code></div>
+    </div>
+
+
+    <!-- SECTION 4: THE SHORTHAND SHORTHAND -->
+    <h2>4. The Ultimate Shortcut: The <code>flex</code> Property</h2>
+    <div class="explanation">
+        <p>In real-world production code, developers rarely write out grow, shrink, and basis separately. Instead, they use a single unified shorthand shorthand property called <code>flex</code>.</p>
+        <p>The syntax format follows this strict pattern:</p>
+        <div style="text-align: center; margin: 15px 0;">
+            <span style="background:#eef2f5; padding: 10px 20px; border-radius: 6px; font-family: monospace; font-size: 1.2rem; font-weight: bold;">
+                flex: [flex-grow] [flex-shrink] [flex-basis];
+            </span>
+        </div>
+        <p><strong>Common Production Presets:</strong></p>
+        <ul>
+            <li><code>flex: 0 1 auto;</code> (The absolute default behavior of every HTML element inside a flex container).</li>
+            <li><code>flex: 1;</code> (Short for <code>flex: 1 1 0%;</code>. Tells the item to grow, shrink, and share all available room evenly).</li>
+            <li><code>flex: 0 0 200px;</code> (Tells the element: do not grow, do not shrink, fix it firmly at 200px wide. Perfect for sidebars!).</li>
+        </ul>
+    </div>
+
+</div>
+
+</body>
+</html>
